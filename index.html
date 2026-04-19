@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>پایدار — هوش مصنوعی · توسعه · نبوغ</title>
+  <style>
+    /* ----- OFFLINE FONT STACKS (no external requests) ----- */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 800;
+      src: local('Inter'), local('Inter-Regular');
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 400 700;
+      src: local('Space Grotesk'), local('SpaceGrotesk-Regular');
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'IRANSans', 'Shabnam', 'Tahoma', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background: #050b14;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    [dir="rtl"] .nav-links {
+      padding-right: 0;
+    }
+    .hero h1, .section-title, .logo {
+      font-family: 'Space Grotesk', 'Vazirmatn', 'IRANSans', 'Tahoma', monospace;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a121f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c6e9e;
+      border-radius: 10px;
+    }
+
+    .gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 30%, #0a1a2a, #03060c);
+    }
+    .gradient-orb {
+      position: fixed;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(30,111,159,0.25) 0%, rgba(5,11,20,0) 70%);
+      border-radius: 50%;
+      top: -20%;
+      right: -20%;
+      z-index: -1;
+      animation: float 20s infinite alternate ease-in-out;
+    }
+    .gradient-orb2 {
+      left: -20%;
+      bottom: -20%;
+      top: auto;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(79,172,254,0.2) 0%, rgba(5,11,20,0) 70%);
+      animation: float 25s infinite alternate-reverse;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, 5%) scale(1.1); }
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      margin: 0 20px;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 20, 35, 0.6);
+      border-radius: 80px;
+      border: 1px solid rgba(80, 160, 220, 0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0.9rem 2rem;
+      gap: 1rem;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c0e0ff, #5ab0e5);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #cdddf5;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #7bc3ff;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+      margin-right: 12px;
+    }
+    [dir="rtl"] .lang-switcher {
+      margin-left: 12px;
+      margin-right: auto;
+    }
+    .lang-btn {
+      background: rgba(20, 40, 60, 0.5);
+      border: 1px solid rgba(90,176,229,0.3);
+      border-radius: 40px;
+      padding: 6px 12px;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lang-btn:hover {
+      background: rgba(44, 110, 158, 0.5);
+      border-color: #7bc3ff;
+      transform: scale(1.02);
+    }
+    .lang-btn.active {
+      background: #1e6f9f;
+      border-color: #9acdff;
+      box-shadow: 0 0 12px rgba(30,111,159,0.5);
+    }
+    .lang-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e0f0ff;
+    }
+
+    .btn-glow {
+      background: linear-gradient(95deg, #1e6f9f, #0f4b6e);
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(30,111,159,0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-glow:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(30,111,159,0.5);
+      background: linear-gradient(95deg, #2980b9, #146b94);
+    }
+    .btn-outline-light {
+      background: transparent;
+      border: 1.5px solid rgba(90,176,229,0.6);
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #cae3ff;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline-light:hover {
+      background: rgba(90,176,229,0.1);
+      border-color: #7bc3ff;
+    }
+
+    .hero {
+      padding: 5rem 0 3rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(90,176,229,0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #9acdff;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(90,176,229,0.3);
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to right, #ffffff, #9bc5f0, #5ab0e5);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      max-width: 900px;
+      margin: 0 auto 1rem;
+    }
+    .hero-gradient-text {
+      background: linear-gradient(135deg, #b9e0ff, #5fb0e8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #b9cef0;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      background: rgba(20,40,60,0.5);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid rgba(90,176,229,0.25);
+    }
+    .stat strong {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .section {
+      padding: 5rem 0 3rem;
+    }
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(145deg, #eef5ff, #b3d9ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: rgba(15, 30, 45, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 2rem 1.8rem;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(90,176,229,0.2);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: #2c6e9e;
+      background: rgba(20, 45, 65, 0.7);
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.4);
+    }
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+    .service-card p {
+      color: #c2d6f0;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .showcase-item {
+      background: rgba(10, 25, 40, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(90,176,229,0.2);
+      transition: 0.25s;
+    }
+    .showcase-item:hover {
+      border-color: #3f8ec0;
+      transform: scale(1.01);
+    }
+    .showcase-img {
+      height: 180px;
+      background: linear-gradient(145deg, #112a3a, #051a2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .showcase-content {
+      padding: 1.5rem;
+    }
+    .showcase-content h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .showcase-content p {
+      color: #b0c8e8;
+      font-size: 0.9rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .team-card {
+      background: rgba(10, 25, 40, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 1.8rem;
+      text-align: center;
+      border: 1px solid rgba(90,176,229,0.2);
+      transition: 0.2s;
+    }
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #1e6f9f, #0e4a6e);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .team-card h4 {
+      font-size: 1.3rem;
+    }
+
+    .cta-card {
+      background: linear-gradient(125deg, #0a1a2c, #021220);
+      border-radius: 48px;
+      padding: 3rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(90,176,229,0.4);
+      margin: 2rem 0;
+      box-shadow: 0 25px 40px -20px rgba(0,0,0,0.5);
+    }
+    .cta-card h2 {
+      font-size: 2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(90,176,229,0.2);
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #8aa9cc;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .lang-switcher {
+        margin: 0;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .hero-stats {
+        gap: 0.8rem;
+      }
+      .stat {
+        padding: 0.5rem 1rem;
+      }
+      .navbar {
+        margin: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<div class="gradient-orb"></div>
+<div class="gradient-orb gradient-orb2"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo" data-i18n="logo">◈ PAYDAR</div>
+    <ul class="nav-links">
+      <li><a href="#home" data-i18n="nav.home">خانه</a></li>
+      <li><a href="#services" data-i18n="nav.services">خدمات</a></li>
+      <li><a href="#work" data-i18n="nav.work">نمونه‌کارها</a></li>
+      <li><a href="#team" data-i18n="nav.team">تیم</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">تماس</a></li>
+    </ul>
+    <div class="lang-switcher">
+      <button class="lang-btn" data-lang="fa" id="lang-fa">
+        <span>🇮🇷</span><span class="lang-text">فارسی</span>
+      </button>
+      <button class="lang-btn" data-lang="en" id="lang-en">
+        <span>🇬🇧</span><span class="lang-text">EN</span>
+      </button>
+    </div>
+    <a href="#contact" class="btn-glow" data-i18n="nav.cta">شروع پروژه →</a>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="hero container">
+    <div class="hero-badge" data-i18n="hero.badge">✦ تیم تخصصی PaydarAI ✦</div>
+    <h1><span data-i18n="hero.line1">کد.</span> <span class="hero-gradient-text" data-i18n="hero.line2">هوش.</span> <br> <span data-i18n="hero.line3">بی‌مرز.</span></h1>
+    <p data-i18n="hero.desc">ما یه تیم دورکار از مهندسین هوش مصنوعی و توسعه‌دهنده‌های حرفه‌ای هستیم. 4 سال سابقه در زمینه های مختلف م جمله طراحی و ساخت سایت و اپلیکیشن، یادگیری ماشین و هوش مصنوعی، نوشتن مقالات علمی را داریم.</p>
+    <div>
+      <a href="#contact" class="btn-glow" style="margin-right: 1rem; margin-left: 0;" data-i18n="hero.btn1">ایده ات رو عملی کن</a>
+      <a href="#services" class="btn-outline-light" data-i18n="hero.btn2">تخصص ما</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong data-i18n="stat1">یک تیم جهانی</strong> <span data-i18n="stat1sub"></span></div>
+      <div class="stat"><strong data-i18n="stat2">∞</strong> <span data-i18n="stat2sub">AI/ML/Dev</span></div>
+      <div class="stat"><strong data-i18n="stat3">₿</strong> <span data-i18n="stat3sub">کار با رمزارزها</span></div>
+    </div>
+  </section>
+
+  <section id="services" class="section container">
+    <h2 class="section-title" data-i18n="services.title">چی می‌سازیم؟</h2>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🧠</div><h3 data-i18n="service1.title">هوش مصنوعی و یادگیری ماشین</h3><p data-i18n="service1.desc">از مدل‌های زبانی بزرگ تا بینایی کامپیوتر و سیستم‌های پیش‌بینی. از صفر تا استقرار.</p></div>
+      <div class="service-card"><div class="service-icon">⚡</div><h3 data-i18n="service2.title">توسعه نرم‌افزار</h3><p data-i18n="service2.desc">اپلیکیشن فول‌استک، APIهای حرفه‌ای، داشبوردهای لحظه‌ای،  (AWS, GCP).</p></div>
+      <div class="service-card"><div class="service-icon">📘</div><h3 data-i18n="service3.title">محتوای آموزشی و فنی</h3><p data-i18n="service3.desc">دوره‌های عملی، جزوه‌های دانشگاهی، مستندات تمیز و وایت‌پیپرهای تخصصی.</p></div>
+      <div class="service-card"><div class="service-icon">🎨</div><h3 data-i18n="service4.title">طراحی UI/UX کاربردی</h3><p data-i18n="service4.desc">نمونه‌های اولیه باکیفیت، سیستم طراحی منعطف و جوابگو.</p></div>
+    </div>
+  </section>
+
+  <section id="work" class="section container">
+    <h2 class="section-title" data-i18n="work.title">چند تا از کارایی که انجام دادیم</h2>
+    <div class="showcase-grid">
+      <div class="showcase-item"><div class="showcase-img">🤖✨</div><div class="showcase-content"><h4 data-i18n="work1.title">سیستم برچسب‌زنی هوشمند</h4><p data-i18n="work1.desc">مدل BERT فاین‌تیون شده برای دسته‌بندی خودکار اسناد با دقت ۹۴٪  قابل استفاده برای تیم‌های محتوا.</p></div></div>
+      <div class="showcase-item"><div class="showcase-img">🌐📱</div><div class="showcase-content"><h4 data-i18n="work2.title">داشبورد آنلاین ارز دیجیتال</h4><p data-i18n="work2.desc">داشبورد زنده با React و D3، مناسب برای تریدرها و تحلیل‌گراها، کاملاً واکنش‌گرا.</p></div></div>
+      <div class="showcase-item"><div class="showcase-img">📚🎓</div><div class="showcase-content"><h4 data-i18n="work3.title">مجموعه دروس یادگیری ماشین</h4><p data-i18n="work3.desc">یک ترم کامل دوره ML به همراه نوت‌بوک‌های پایتون و تمرین‌های عملی.</p></div></div>
+    </div>
+  </section>
+
+  <section id="team" class="section container">
+    <h2 class="section-title" data-i18n="team.title">تخصص جمعی ما</h2>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">🤖</div><h4 data-i18n="team1.title">مهندسی هوش مصنوعی</h4><p data-i18n="team1.desc">Deep Learning، LLMها، MLOps، از تحقیق تا محیط تولید</p></div>
+      <div class="team-card"><div class="team-avatar">⚙️</div><h4 data-i18n="team2.title">توسعه فول‌استک</h4><p data-i18n="team2.desc">React، Node، معماری ابری، سیستم‌های قابل مقیاس</p></div>
+      <div class="team-card"><div class="team-avatar">📝</div><h4 data-i18n="team3.title">نوشتار تخصصی</h4><p data-i18n="team3.desc">طراحی دوره، مستندسازی، وایت‌پیپر، اسکریپت‌های درسی</p></div>
+      <div class="team-card"><div class="team-avatar">🎯</div><h4 data-i18n="team4.title">طراحی محصول</h4><p data-i18n="team4.desc">تجربه کاربری، سیستم طراحی، نمونه اولیه، دسترسی‌پذیری</p></div>
+    </div>
+    <p style="text-align:center; margin-top:2rem; color:#b4caf0;" data-i18n="team.footer">→ یه تیم چابک، دورکار، ساخته شده برای تغییرات واقعی</p>
+  </section>
+
+  <section id="contact" class="container">
+    <div class="cta-card">
+      <h2 data-i18n="cta.title">بریم ایده‌تو به یه چیز واقعی تبدیل کنیم</h2>
+      <p style="margin: 1rem 0; font-size: 1.1rem;" data-i18n="cta.desc">توی هر جای دنیا که باشی مهم نیست  ما کار می‌کنیم، رمزارز قبول می‌کنیم (USDT, BTC) و کیفیت رو تحویل می‌دیم.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+        <button id="copyEmailBtn" class="btn-glow" style="background: #2c6e9e;" data-i18n="cta.copy">📧 کپی ایمیل: paydar@build.ai</button>
+        <a href="#" id="fakeTelegram" class="btn-outline-light" data-i18n="cta.telegram">💬 تلگرام: @paydar_team</a>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.85rem;" data-i18n="cta.footer">✅ همکاری مستقیم • پذیرش رمزارز • تحویل فوری</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p data-i18n="footer.copyright">© ۲۰۲۵ پایدار - تیم تخصصی هوش مصنوعی و نرم‌افزار. ساخته شده برای تأثیر واقعی.</p>
+    <p style="margin-top: 0.4rem;" data-i18n="footer.location">📍 دورکار · معتبر نزد استارتاپ‌ها و اساتید دانشگاه</p>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    const DEFAULT_LANGUAGE = 'fa';
+    
+    const translations = {
+      fa: {
+        logo: '◈ PAYDAR',
+        'nav.home': 'خانه',
+        'nav.services': 'خدمات',
+        'nav.work': 'نمونه‌کارها',
+        'nav.team': 'تیم',
+        'nav.contact': 'تماس',
+        'nav.cta': 'شروع پروژه →',
+        'hero.badge': '✦ تیم تخصصی PaydarAI ✦',
+        'hero.line1': 'برنامه‌نویسی،',
+        'hero.line2': 'هوش مصنوعی،',
+        'hero.line3': ' فراسوی مرزها.',
+        'hero.desc': 'ما یه تیم دورکار از مهندسین هوش مصنوعی و توسعه‌دهنده‌های حرفه‌ای هستیم. 4 سال سابقه در زمینه های مختلف از جمله طراحی و ساخت سایت و اپلیکیشن، یادگیری ماشین و هوش مصنوعی، نوشتن مقالات علمی را داریم.',
+        'hero.btn1': 'ایده ات رو عملی کن',
+        'hero.btn2': 'تخصص ما',
+        'stat1': 'یک تیم جهانی',
+        'stat1sub': '',
+        'stat2': '∞',
+        'stat2sub': 'AI/ML/Dev',
+        'stat3': '₿',
+        'stat3sub': 'کار با رمزارزها',
+        'services.title': 'چی می‌سازیم؟',
+        'service1.title': 'هوش مصنوعی و یادگیری ماشین',
+        'service1.desc': 'از مدل‌های زبانی بزرگ تا بینایی کامپیوتر و سیستم‌های پیش‌بینی. از صفر تا استقرار.',
+        'service2.title': 'توسعه نرم‌افزار',
+        'service2.desc': 'اپلیکیشن فول‌استک، APIهای حرفه‌ای، داشبوردهای لحظه‌ای،  (AWS, GCP).',
+        'service3.title': 'محتوای آموزشی و فنی',
+        'service3.desc': 'دوره‌های عملی، جزوه‌های دانشگاهی، مستندات تمیز و وایت‌پیپرهای تخصصی.',
+        'service4.title': 'طراحی UI/UX کاربردی',
+        'service4.desc': 'نمونه‌های اولیه باکیفیت، سیستم طراحی منعطف و جوابگو.',
+        'work.title': 'چند تا از کارایی که انجام دادیم',
+        'work1.title': 'سیستم برچسب‌زنی هوشمند',
+        'work1.desc': 'مدل BERT فاین‌تیون شده برای دسته‌بندی خودکار اسناد با دقت ۹۴٪  قابل استفاده برای تیم‌های محتوا.',
+        'work2.title': 'داشبورد آنلاین ارز دیجیتال',
+        'work2.desc': 'داشبورد زنده با React و D3، مناسب برای تریدرها و تحلیل‌گراها، کاملاً واکنش‌گرا.',
+        'work3.title': 'مجموعه دروس یادگیری ماشین',
+        'work3.desc': 'یک ترم کامل دوره ML به همراه نوت‌بوک‌های پایتون و تمرین‌های عملی.',
+        'team.title': 'تخصص جمعی ما',
+        'team1.title': 'مهندسی هوش مصنوعی',
+        'team1.desc': 'Deep Learning، LLMها، MLOps، از تحقیق تا محیط تولید',
+        'team2.title': 'توسعه فول‌استک',
+        'team2.desc': 'React، Node، معماری ابری، سیستم‌های قابل مقیاس',
+        'team3.title': 'نوشتار تخصصی',
+        'team3.desc': 'طراحی دوره، مستندسازی، وایت‌پیپر، اسکریپت‌های درسی',
+        'team4.title': 'طراحی محصول',
+        'team4.desc': 'تجربه کاربری، سیستم طراحی، نمونه اولیه، دسترسی‌پذیری',
+        'team.footer': '→ یه تیم چابک، دورکار، ساخته شده برای تغییرات واقعی',
+        'cta.title': 'بریم ایده‌تو به یه چیز واقعی تبدیل کنیم',
+        'cta.desc': 'توی هر جای دنیا که باشی مهم نیست  ما کار می‌کنیم، رمزارز قبول می‌کنیم (USDT, BTC) و کیفیت رو تحویل می‌دیم.',
+        'cta.copy': '📧 کپی ایمیل: paydar@build.ai',
+        'cta.telegram': '💬 تلگرام: @paydar_team',
+        'cta.footer': '✅ همکاری مستقیم • پذیرش رمزارز • تحویل فوری',
+        'footer.copyright': '© ۲۰۲۵ پایدار - تیم تخصصی هوش مصنوعی و نرم‌افزار. ساخته شده برای تأثیر واقعی.',
+        'footer.location': '📍 دورکار · معتبر نزد استارتاپ‌ها و اساتید دانشگاه'
+      },
+      en: {
+        logo: '◈ PAYDAR',
+        'nav.home': 'Home',
+        'nav.services': 'Services',
+        'nav.work': 'Work',
+        'nav.team': 'Team',
+        'nav.contact': 'Contact',
+        'nav.cta': 'Start a project →',
+        'hero.badge': '✦ AI-native collective ✦',
+        'hero.line1': 'Code.',
+        'hero.line2': 'Intelligence.',
+        'hero.line3': 'Without borders.',
+        'hero.desc': 'We are a remote team of AI engineers and pro developers. We take hard problems, deliver solid solutions. Crypto settlement ready.',
+        'hero.btn1': 'Discuss your idea',
+        'hero.btn2': 'Explore skills',
+        'stat1': 'Global',
+        'stat1sub': 'distributed team',
+        'stat2': '∞',
+        'stat2sub': 'AI/ML/Dev',
+        'stat3': '₿',
+        'stat3sub': 'crypto ready',
+        'services.title': 'What we build',
+        'service1.title': 'AI & ML',
+        'service1.desc': 'LLMs, computer vision, predictive models, MLOps from research to production.',
+        'service2.title': 'Software Dev',
+        'service2.desc': 'Full‑stack apps, APIs, real‑time dashboards, cloud deployment (AWS, GCP).',
+        'service3.title': 'Technical content',
+        'service3.desc': 'Practical courses, university scripts, clean docs, white papers.',
+        'service4.title': 'UI/UX design',
+        'service4.desc': 'High‑fidelity prototypes, design systems, accessibility-first interfaces.',
+        'work.title': 'Recent work',
+        'work1.title': 'AI content tagger',
+        'work1.desc': 'Fine‑tuned BERT for auto document labeling — 94% accuracy, production ready.',
+        'work2.title': 'Crypto dashboard',
+        'work2.desc': 'Live dashboard with React + D3, built for traders & analysts, fully responsive.',
+        'work3.title': 'ML course series',
+        'work3.desc': 'Full semester ML curriculum + Python notebooks and hands-on exercises.',
+        'team.title': 'Collective expertise',
+        'team1.title': 'AI Engineering',
+        'team1.desc': 'Deep learning, LLMs, MLOps, research & deployment',
+        'team2.title': 'Full‑Stack Dev',
+        'team2.desc': 'React, Node, cloud architecture, scalable systems',
+        'team3.title': 'Technical Writing',
+        'team3.desc': 'Course design, documentation, white papers, lecture scripts',
+        'team4.title': 'Product Design',
+        'team4.desc': 'UI/UX, design systems, prototyping, accessibility',
+        'team.footer': '→ Agile, remote, built for real change',
+        'cta.title': 'Let’s turn your idea into reality',
+        'cta.desc': 'No matter where you are — we work worldwide, accept crypto (USDT, BTC), and deliver excellence.',
+        'cta.copy': '📧 Copy email: paydar@build.ai',
+        'cta.telegram': '💬 Telegram: @paydar_team',
+        'cta.footer': '✅ Direct collaboration • Crypto invoices • 0% platform fees',
+        'footer.copyright': '© 2025 Paydar - AI & Software Collective. Built for real impact.',
+        'footer.location': '📍 Remote · Trusted by startups & educators'
+      }
+    };
+
+    function applyLanguage(lang) {
+      const isRTL = (lang === 'fa');
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+      
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      
+      document.title = (lang === 'fa') ? 'پایدار — هوش مصنوعی · توسعه · نبوغ' : 'Paydar — AI · Dev · Intelligence';
+      
+      document.getElementById('lang-fa').classList.toggle('active', lang === 'fa');
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      
+      localStorage.setItem('paydar-lang', lang);
+    }
+
+    const savedLang = localStorage.getItem('paydar-lang');
+    const initialLang = (savedLang === 'fa' || savedLang === 'en') ? savedLang : DEFAULT_LANGUAGE;
+    applyLanguage(initialLang);
+
+    document.getElementById('lang-fa').addEventListener('click', () => applyLanguage('fa'));
+    document.getElementById('lang-en').addEventListener('click', () => applyLanguage('en'));
+
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if(copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('paydar@build.ai').then(() => {
+          const originalText = copyBtn.innerText;
+          const isFa = document.documentElement.lang === 'fa';
+          copyBtn.innerText = isFa ? '✅ کپی شد!' : '✅ Copied!';
+          setTimeout(() => { 
+            const currentLang = document.documentElement.lang;
+            copyBtn.innerText = translations[currentLang]['cta.copy'];
+          }, 2000);
+        }).catch(() => {
+          alert('Manual copy: paydar@build.ai');
+        });
+      });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if(href === "#" || href === "") return;
+        const target = document.querySelector(href);
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    document.getElementById('fakeTelegram').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Telegram: @paydar_teambot');
+    });
+  })();
+</script>
+</body>
+</html>
